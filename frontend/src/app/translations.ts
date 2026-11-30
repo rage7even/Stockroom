@@ -1,4 +1,6 @@
+import { warehouseTranslations } from './warehouse-translations';
 export const translations: Readonly<Record<string, readonly [string, string]>> = {
+  ...warehouseTranslations,
   "· {0} units available": ["· доступно: {0} шт.","· қолжетімді: {0} дана"],
   "“{0}” is not a valid choice.": ["Недопустимое значение: «{0}».","Жарамсыз мән: «{0}»."],
   "(optional)": ["(необязательно)","(міндетті емес)"],
