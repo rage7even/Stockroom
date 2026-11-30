@@ -10,13 +10,14 @@ from django.utils import timezone
 from django.db import IntegrityError
 from rest_framework import serializers
 from rest_framework.authentication import SessionAuthentication
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.decorators import api_view, permission_classes, throttle_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from .models import Staff, Product, Customer, Order, StockMovement
 from .serializers import ProductInput, CustomerInput, OrderInput, MovementInput
 from . import services
+from .throttles import LoginIPThrottle, LoginAccountThrottle
 
 
 def warehouse(user):
@@ -57,6 +58,7 @@ class LoginInput(serializers.Serializer):
 
 @api_view(["POST"])
 @permission_classes([AllowAny])
+@throttle_classes([LoginIPThrottle, LoginAccountThrottle])
 def login(request):
     SessionAuthentication().enforce_csrf(request)
     data = validate(LoginInput, request.data).validated_data
@@ -186,10 +188,12 @@ def orders(request):
     if request.user.role == "tech_support":
         raise PermissionDenied("Order access is unavailable to Tech Support.")
     if request.method == "POST":
-        order = services.confirm(
-            validate(OrderInput, request.data).validated_data, request.user
-        )
-        return Response({"order_id": order.pk}, status=201)
+        from .operations import post_once
+        data = validate(OrderInput, request.data).validated_data
+        payload = {**data, "customer": data["customer"].pk}
+        result, created = post_once(request, "order.create", payload,
+            lambda: {"order_id": services.confirm(data, request.user).pk})
+        return Response(result, status=201 if created else 200)
     rows = []
     orders_query = (
         Order.objects.select_related("customer", "staff")
@@ -239,10 +243,15 @@ def order_action(request, oid, action):
 @api_view(["POST"])
 def stock(request, action):
     warehouse(request.user)
-    services.change_stock(
-        action, validate(MovementInput, request.data).validated_data, request.user
-    )
-    return Response({"ok": True})
+    from .operations import post_once
+    if action == "adjust" and request.user.role != "admin":
+        raise PermissionDenied("Submit a stock count for review; only administrators may make emergency corrections.")
+    data = validate(MovementInput, request.data).validated_data
+    def apply():
+        services.change_stock(action, data, request.user)
+        return {"ok": True}
+    result, _ = post_once(request, "stock." + action, data, apply)
+    return Response(result)
 
 
 @api_view(["GET"])
@@ -265,7 +274,7 @@ def history(request):
             }
             for m in StockMovement.objects.select_related("product", "staff").order_by(
                 "-moved_at", "-pk"
-            )
+            )[:500]
         ]
     )
 
