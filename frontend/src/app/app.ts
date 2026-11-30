@@ -24,6 +24,8 @@ export class App {
   mobile = signal(false);
   today = new Date();
   navigation = [
+    { path: "/staff", label: "Staff & access", icon: "users", restricted: true },
+    { path: "/counts", label: "Stock counts", icon: "scan", restricted: true },
     { path: "/", label: "Overview", icon: "grid", restricted: false },
     { path: "/products", label: "Products", icon: "box", restricted: false },
     { path: "/cart", label: "Cart", icon: "cart", restricted: false },

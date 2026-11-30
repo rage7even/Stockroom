@@ -13,7 +13,11 @@ import { Suppliers } from "./suppliers";
 import { Purchases } from "./purchases";
 import { PurchaseReceiving } from "./purchase-receiving";
 import { PurchaseChat } from "./purchase-chat";
+import { StaffAdmin } from "./staff-admin";
+import { StockCounts } from "./stock-counts";
 export const routes: Routes = [
+  { path: "staff", component: StaffAdmin },
+  { path: "counts", component: StockCounts },
   { path: "", component: Dashboard },
   { path: "products", component: Products },
   { path: "orders", component: Orders },
