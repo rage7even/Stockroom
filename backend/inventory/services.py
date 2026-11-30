@@ -90,8 +90,10 @@ def confirm(data, staff):
     ):
         raise PermissionDenied("You cannot place an order for this customer.")
     checked = []
+    locked = {p.pk: p for p in Product.objects.select_for_update().filter(
+        pk__in=[line["sku"] for line in data["lines"]]).order_by("pk")}
     for line in data["lines"]:
-        product = Product.objects.filter(pk=line["sku"]).first()
+        product = locked.get(line["sku"])
         if product is None:
             raise NotFound("Unknown product: " + line["sku"])
         free = available(product)
@@ -168,7 +170,7 @@ def change_stock(action, data, staff):
     qty = data["quantity"]
     if qty == 0 or action == "receive" and qty < 1:
         raise Conflict("Enter a positive receipt or a non-zero correction.")
-    product = Product.objects.filter(pk=data["sku"]).first()
+    product = Product.objects.select_for_update().filter(pk=data["sku"]).first()
     if product is None:
         raise NotFound("SKU not found. Check the code.")
     if available(product) + qty < 0:
