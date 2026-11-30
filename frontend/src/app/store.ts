@@ -1,4 +1,5 @@
 import {Injectable,signal,computed} from '@angular/core';
+import { newRequestId } from './request-id';
 export interface User {
  staff_id:number;full_name:string;login:string;role:string;
  shop_id:number|null;shop_name:string|null;phone:string;job_title:string;avatar:string;
@@ -30,13 +31,23 @@ export class Store {
  openOrders=computed(()=>this.orders().filter(o=>['confirmed','packed'].includes(o.status)));
  staleOrders=computed(()=>this.openOrders().filter(o=>o.stale));
  async request<T>(path:string,method='GET',body?:unknown):Promise<T>{
+  let retryKey='';
+  if(method==='POST' && ['/stock/receive','/stock/adjust','/orders','/purchases'].includes(path)){
+   retryKey='stockroom.pending.'+this.user()?.staff_id+path;
+   const fingerprint=JSON.stringify(body);
+   let previous:{fingerprint:string;id:string}|null=null;
+   try{previous=JSON.parse(sessionStorage.getItem(retryKey)||'null');}catch{/* Ignore corrupt browser storage. */}
+   const pending=previous?.fingerprint===fingerprint?previous:{fingerprint,id:newRequestId()};
+   sessionStorage.setItem(retryKey,JSON.stringify(pending));
+   body={...(body as object),request_id:pending.id};
+  }
   if(method!=='GET'&&!document.cookie.includes('csrftoken='))await this.request('/auth/csrf');
   const token=document.cookie.split('; ').find(c=>c.startsWith('csrftoken='))?.split('=')[1]||'';
   let response:Response;
   const multipart = body instanceof FormData;
   const headers: Record<string, string> = {'X-CSRFToken': decodeURIComponent(token)};
   if (!multipart) headers['Content-Type'] = 'application/json';
-  try{response=await fetch('/api'+path,{method,credentials:'same-origin',headers,body:multipart?body:JSON.stringify(body)});}
+  try{response=await fetch('/api'+path,{method,credentials:'same-origin',headers,body:multipart?body as FormData:JSON.stringify(body)});}
   catch{throw new Error('Cannot connect. Start the Python server first.');}
   if (response.status === 204) return undefined as T;
   if(!response.headers.get('content-type')?.includes('application/json'))throw new Error('Server error. See the Python terminal.');
@@ -45,6 +56,7 @@ export class Store {
    if(data.detail==='Authentication credentials were not provided.')this.user.set(null);
    throw new Error(typeof data.detail==='string'?data.detail:JSON.stringify(data));
   }
+  if(retryKey)sessionStorage.removeItem(retryKey);
   return data;
  }
  async initialize(){
@@ -80,7 +92,9 @@ export class Store {
  async mutate(path:string,body:unknown,message:string,method='POST'){
   if(this.busy())return false;
   this.busy.set(true);this.error.set('');
-  try{await this.request(path,method,body);await this.refresh();this.notify(message);return true;}
+  try{await this.request(path,method,body);this.notify(message);
+   try{await this.refresh();}catch(e){this.error.set('Saved successfully. Refresh data to see the latest state. '+(e as Error).message);}
+   return true;}
   catch(e){this.error.set((e as Error).message);return false;}
   finally{this.busy.set(false);}
  }
