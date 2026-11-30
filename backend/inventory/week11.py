@@ -217,7 +217,7 @@ class IssueInput(serializers.Serializer):
 
 
 def can_manage_issues(user):
-    return user.role == "tech_support" or user.has_perm("inventory.change_issue")
+    return user.role in ("admin", "tech_support") or user.has_perm("inventory.change_issue")
 
 
 def issue_data(issue, has_attachment):
