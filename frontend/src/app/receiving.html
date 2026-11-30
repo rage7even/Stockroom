@@ -32,12 +32,12 @@
         (click)="mode.set('receive');confirmed=false"
       >
         {{t('Delivery in')}}</button
-      ><button
+      >@if(s.user()?.role==='admin'){<button
         [class.selected]="mode()==='adjust'"
         (click)="mode.set('adjust');confirmed=false"
       >
         {{t('Stock correction')}}
-      </button>
+      </button>}
     </div>
     <form (ngSubmit)="submit()" #f="ngForm" class="modal-form">
       <label
