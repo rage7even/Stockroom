@@ -21,6 +21,7 @@
   >
 </div>
 <section class="panel">
+  @if(error()){<div class="error" role="alert">{{error()}}</div>}
   <div class="toolbar">
     <div class="search-field">
       <sr-icon name="search" /><input
@@ -40,6 +41,10 @@
       <option [value]="movement">{{label(movement)}}</option>
       }
     </select>
+    <label>{{t('From date')}}<input type="date" [(ngModel)]="since"/></label>
+    <label>{{t('To date')}}<input type="date" [(ngModel)]="until"/></label>
+    <button class="btn" (click)="load()" [disabled]="busy()">{{t('Apply filters')}}</button>
+    <button class="btn" (click)="exportCsv()" [disabled]="busy()">{{t('Export CSV')}}</button>
   </div>
   <div class="table-wrap">
     <table>
@@ -88,6 +93,7 @@
     </table>
   </div>
   <div class="table-footer">
+    @if(next()){<button class="btn" (click)="load(true)" [disabled]="busy()">{{t('Load more')}}</button>}
     <span>{{t('{0} recorded movements', filtered().length)}}</span
     ><span>{{t('Displayed times use this device’s timezone.')}}</span>
   </div>
