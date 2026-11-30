@@ -6,6 +6,15 @@ from django.utils import timezone
 
 
 class Staff(AbstractUser):
+    access_version = models.PositiveIntegerField(default=0)
+
+    def _get_session_auth_hash(self, secret=None):
+        from django.utils.crypto import salted_hmac
+        return salted_hmac(
+            "stockroom.staff.session", f"{self.password}:{self.access_version}",
+            secret=secret, algorithm="sha256",
+        ).hexdigest()
+
     full_name = models.CharField(max_length=80)
     role = models.CharField(
         choices=[
@@ -39,6 +48,7 @@ class Staff(AbstractUser):
                 name="staff_supplier_role_binding",
             ),
             models.UniqueConstraint(Lower("recovery_email"), name="unique_staff_recovery_email"),
+            models.UniqueConstraint(Lower("username"), name="unique_staff_login_casefold"),
         ]
 
 
@@ -133,6 +143,8 @@ class StockMovement(models.Model):
 
     class Meta:
         db_table = "stock_movement"
+        indexes = [models.Index(fields=["product", "-id"], name="movement_product_cursor_idx"),
+                   models.Index(fields=["movement_type", "-id"], name="movement_type_cursor_idx")]
         constraints = [
             models.CheckConstraint(
                 condition=~Q(physical_delta=0) | ~Q(reserved_delta=0),
@@ -363,3 +375,47 @@ class DirectMessage(models.Model):
 
     class Meta:
         indexes = [models.Index(fields=["conversation", "id"], name="direct_message_thread_idx")]
+
+
+class AuditEvent(models.Model):
+    actor = models.ForeignKey(Staff, on_delete=models.PROTECT, related_name="audit_actions")
+    action = models.CharField(max_length=40)
+    target = models.CharField(max_length=80)
+    reason = models.CharField(max_length=300)
+    before = models.JSONField(default=dict)
+    after = models.JSONField(default=dict)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["target", "-created_at"], name="audit_target_date_idx")]
+
+
+class OperationReceipt(models.Model):
+    id = models.UUIDField(primary_key=True)
+    actor = models.ForeignKey(Staff, on_delete=models.PROTECT)
+    operation = models.CharField(max_length=80)
+    fingerprint = models.CharField(max_length=64)
+    result = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class StockCount(models.Model):
+    id = models.UUIDField(primary_key=True)
+    product = models.ForeignKey(Product, on_delete=models.PROTECT)
+    created_by = models.ForeignKey(Staff, on_delete=models.PROTECT, related_name="stock_counts")
+    expected_qty = models.PositiveIntegerField()
+    counted_qty = models.PositiveIntegerField()
+    # Detect even offsetting movements between counting and approval.
+    movement_id = models.PositiveIntegerField(default=0)
+    reason = models.CharField(max_length=300)
+    status = models.CharField(max_length=10, default="pending")
+    created_at = models.DateTimeField(auto_now_add=True)
+    reviewed_by = models.ForeignKey(Staff, null=True, on_delete=models.PROTECT, related_name="reviewed_counts")
+    reviewed_at = models.DateTimeField(null=True)
+    review_note = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["status", "-created_at"], name="count_status_date_idx")]
+        constraints = [models.UniqueConstraint(fields=["product"], condition=Q(status="pending"), name="one_pending_count_per_product"), models.CheckConstraint(
+            condition=Q(status__in=["pending", "approved", "rejected"]), name="valid_count_status",
+        )]
