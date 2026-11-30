@@ -163,7 +163,10 @@ def purchases(request):
     if request.method == "GET":
         return Response([purchase_data(row) for row in purchase_rows().order_by("-pk")])
     data = validate(PurchaseInput, request.data).validated_data
-    return Response(purchase_data(place_purchase(data, request.user)), status=201)
+    from .operations import post_once
+    result, created = post_once(request, "purchase.create", data,
+                               lambda: purchase_data(place_purchase(data, request.user)))
+    return Response(result, status=201 if created else 200)
 
 
 @api_view(["GET"])
