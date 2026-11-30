@@ -1,4 +1,5 @@
 import csv
+from contextlib import closing
 import sqlite3
 from pathlib import Path
 from datetime import timedelta
@@ -25,12 +26,14 @@ class Command(BaseCommand):
             target = folder / (
                 "stockroom-" + timezone.now().strftime("%Y%m%d-%H%M%S-%f") + ".db"
             )
-            with sqlite3.connect(
+            with closing(sqlite3.connect(
                 settings.DATABASES["default"]["NAME"]
-            ) as source, sqlite3.connect(target) as copy:
+            )) as source, closing(sqlite3.connect(target)) as copy:
                 source.backup(copy)
                 if copy.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
                     raise RuntimeError("Backup failed integrity check")
+                if copy.execute("PRAGMA foreign_key_check").fetchall():
+                    raise RuntimeError("Backup contains broken references")
             for old in sorted(folder.glob("stockroom-*.db"))[:-30]:
                 old.unlink()
             self.stdout.write(f"Backup created: {target}")
