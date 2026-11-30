@@ -1,0 +1,32 @@
+# Reference for configuring the EXISTING service, not an instruction to create paid resources.
+services:
+  - type: web
+    name: stockroom-production
+    runtime: docker
+    branch: main
+    dockerfilePath: ./Dockerfile.production
+    plan: starter
+    numInstances: 1
+    autoDeployTrigger: off
+    healthCheckPath: /api/health
+    disk:
+      name: stockroom-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.production
+      - key: STOCKROOM_DB
+        value: /var/data/stockroom.db
+      - key: STOCKROOM_DISK_CONFIRMED
+        sync: false
+      - key: STOCKROOM_BOOTSTRAP_EMAIL
+        sync: false
+      - key: STOCKROOM_BOOTSTRAP_PASSWORD
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: RESEND_API_KEY
+        sync: false
+      - key: STOCKROOM_EMAIL_FROM
+        sync: false

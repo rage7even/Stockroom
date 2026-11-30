@@ -10,6 +10,7 @@ node_modules/
 .angular/
 /frontend/dist/
 /frontend/coverage/
+/backend/staticfiles/
 
 # Live databases, backups, and generated reports
 *.db

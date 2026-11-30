@@ -1,5 +1,6 @@
 *
 !Dockerfile
+!Dockerfile.production
 !frontend/
 frontend/*
 !frontend/package.json
@@ -12,6 +13,7 @@ frontend/*
 backend/*
 !backend/manage.py
 !backend/requirements.txt
+!backend/requirements-production.txt
 !backend/config/
 !backend/config/**
 !backend/inventory/
