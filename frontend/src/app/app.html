@@ -22,7 +22,7 @@
     <p class="nav-label">{{t('Workspace')}}</p>
     <nav [attr.aria-label]="t('Main navigation')">
       @for(item of navigation;track
-      item.path){@if((!item.restricted||s.warehouse()) && (item.path!=='/chat' || s.staffChat() || s.supplier()) && (!s.supplier() || item.path==='/chat') && (!s.support() || item.path==='/issues' || item.path==='/chat') && (!s.user()?.shop_id || item.path!=='/customers')){<a
+      item.path){@if((item.path!=='/staff'||s.user()?.role==='admin') && (!item.restricted||s.warehouse()) && (item.path!=='/chat' || s.staffChat() || s.supplier()) && (!s.supplier() || item.path==='/chat') && (!s.support() || item.path==='/issues' || item.path==='/chat') && (!s.user()?.shop_id || item.path!=='/customers')){<a
         [routerLink]="item.path"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{exact:true}"

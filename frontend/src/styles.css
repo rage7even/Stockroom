@@ -2568,3 +2568,7 @@ sr-notifications { position: relative; display: inline-flex; }
   .purchase-chat { grid-template-columns: minmax(0, 1fr); }
   .chat-conversations { max-height: 26vh; }
 }
+/* Administration and physical inventory reuse the existing panel design. */
+.warehouse-form { padding: 24px; margin-top: 24px; }
+.warehouse-form pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 360px; font-size: 12px; }
+.warehouse-form .btn { margin: 4px; }
