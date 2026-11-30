@@ -103,11 +103,13 @@ class Week12Tests(TestCase):
         )
 
     def test_alert_only_on_threshold_crossing_and_read_status_per_recipient(self):
+        self.api.force_authenticate(self.admin)
         for quantity in (-2, -1):
             self.assertEqual(self.api.post("/api/stock/adjust", {
                 "sku": self.product.sku, "source": "manual", "quantity": quantity,
                 "note": "Physical check",
             }, format="json").status_code, 200)
+        self.api.force_authenticate(self.manager)
         data = self.api.get("/api/notifications").json()
         self.assertEqual(data["unread"], 1)
         item = data["items"][0]

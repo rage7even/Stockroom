@@ -160,6 +160,7 @@ class StockroomTests(TestCase):
         )
 
     def test_11_reserved_protected(self):
+        self.client.login(username="admin@stockroom.local", password="Stockroom2026!")
         r = self.client.post(
             "/api/stock/adjust",
             {
