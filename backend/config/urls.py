@@ -2,8 +2,19 @@ from django.contrib import admin
 from django.urls import path, re_path
 from inventory import views as v
 from inventory import cart, chat, profile_security, purchases, recovery, scans, week11
+from inventory import counts, staff_management
+from inventory.health import health
+from inventory.movement_report import report
 
 urlpatterns = [
+    path("api/movement-report", report),
+    path("api/health", health),
+    path("api/staff", staff_management.accounts),
+    path("api/staff/<int:staff_id>", staff_management.account),
+    path("api/audit", staff_management.audit),
+    path("api/counts", counts.counts),
+    path("api/counts/snapshot/<str:sku>", counts.snapshot),
+    path("api/counts/<uuid:count_id>/review", counts.review),
     path("admin/", admin.site.urls),
     re_path(r"^api/auth/csrf/?$", v.csrf),
     re_path(r"^api/auth/me/?$", v.me),
