@@ -53,6 +53,7 @@ DATABASES = {
 }
 AUTH_USER_MODEL = "inventory.Staff"
 REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "inventory.api_errors.exception_handler",
     "DEFAULT_AUTHENTICATION_CLASSES": [
         "rest_framework.authentication.SessionAuthentication"
     ],
