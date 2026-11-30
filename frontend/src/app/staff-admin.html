@@ -1,0 +1,25 @@
+@if(s.user()?.role!=='admin'){
+  <div class="empty-state"><h1>{{t('Administrator access required')}}</h1></div>
+}@else{
+  <div class="page-heading"><div><span class="eyebrow">{{t('ACCESS AND ACCOUNTABILITY')}}</span><h1>{{t('Staff & access')}}</h1><p>{{t('Create accounts, assign roles and deactivate access while preserving history.')}}</p></div><button class="btn primary" (click)="edit()" [disabled]="busy()">{{t('Add employee')}}</button></div>
+  @if(error()){<div class="error" role="alert">{{error()}}</div>}
+  <section class="panel"><div class="toolbar"><input [placeholder]="t('Search employees')" [attr.aria-label]="t('Search employees')" [ngModel]="query()" (ngModelChange)="query.set($event)"/><button class="btn" (click)="load()" [disabled]="busy()">{{t('Refresh data')}}</button></div>
+  <div class="table-wrap"><table><thead><tr><th>{{t('Name')}}</th><th>{{t('Email')}}</th><th>{{t('Role')}}</th><th>{{t('Status')}}</th><th>{{t('Actions')}}</th></tr></thead><tbody>
+  @for(row of filtered();track row.id){<tr><td>{{row.full_name}}</td><td>{{row.login}}</td><td>{{label(row.role)}}</td><td><span class="badge" [class.green]="row.is_active">{{t(row.is_active?'Active':'Inactive')}}</span></td><td><button class="btn small" (click)="edit(row)" [disabled]="busy()||row.id===s.user()?.staff_id">{{t('Edit access')}}</button></td></tr>}
+  </tbody></table></div></section>
+  @if(editing()){
+  <section class="panel warehouse-form"><h2>{{t(selected?'Edit access':'Add employee')}}</h2><form class="modal-form" #f="ngForm" (ngSubmit)="save()">
+    <div class="form-grid"><label>{{t('Full name')}}<input name="full_name" [(ngModel)]="form.full_name" required maxlength="80"/></label><label>{{t('Login email')}}<input name="login" type="email" email [(ngModel)]="form.login" required maxlength="150" autocomplete="off"/></label></div>
+    <div class="form-grid"><label>{{t('Role')}}<select name="role" [(ngModel)]="form.role" (ngModelChange)="roleChanged()">@for(role of ['manager','sales','admin','tech_support','supplier'];track role){<option [value]="role">{{label(role)}}</option>}</select></label>
+    <label>{{t('Status')}}<select name="active" [(ngModel)]="form.is_active"><option [ngValue]="true">{{t('Active')}}</option><option [ngValue]="false">{{t('Inactive')}}</option></select></label></div>
+    @if(form.role==='sales'){<label>{{t('Customer store')}}<select name="shop" [(ngModel)]="form.shop_id"><option [ngValue]="null">{{t('All customers')}}</option>@for(shop of s.customers();track shop.customer_id){<option [ngValue]="shop.customer_id">{{shop.shop_name}}</option>}</select></label>}
+    @if(form.role==='supplier'){<label>{{t('Supplier')}}<select name="supplier" [(ngModel)]="form.supplier_id" required><option [ngValue]="null">{{t('Choose supplier')}}</option>@for(supplier of suppliers();track supplier.id){<option [ngValue]="supplier.id">{{supplier.name}}</option>}</select></label>}
+    <label>{{t(selected?'New password (optional)':'Initial password')}}<input name="password" type="password" [(ngModel)]="form.password" [required]="!selected" minlength="10" maxlength="128" autocomplete="new-password"/></label>
+    <label>{{t('Reason for change')}}<textarea name="reason" [(ngModel)]="form.reason" required minlength="3" maxlength="300"></textarea></label>
+    <p class="notice amber">{{t('Saving access changes signs this employee out on all devices. Deactivation preserves their orders and audit history.')}}</p>
+    <div class="form-grid"><button class="btn primary" [disabled]="!f.valid||busy()">{{t('Save account')}}</button><button type="button" class="btn" (click)="editing.set(false)" [disabled]="busy()">{{t('Cancel')}}</button></div>
+  </form></section>}
+  <section class="panel warehouse-form"><h2>{{t('Administrative audit')}}</h2><div class="table-wrap"><table><thead><tr><th>{{t('When / who')}}</th><th>{{t('Action')}}</th><th>{{t('Reason for change')}}</th><th>{{t('Details')}}</th></tr></thead><tbody>
+  @for(event of events();track event.id){<tr><td>{{event.created_at|date:'dd.MM.yyyy HH:mm'}}<small>{{event.actor}}</small></td><td>{{event.action}}<small>{{event.target}}</small></td><td>{{event.reason}}</td><td><details><summary>{{t('Details')}}</summary><pre>{{event.before|json}}</pre><pre>{{event.after|json}}</pre></details></td></tr>}
+  </tbody></table></div>@if(next()){<button class="btn" (click)="audit(true)">{{t('Load more')}}</button>}</section>
+}
