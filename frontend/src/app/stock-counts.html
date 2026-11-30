@@ -1,0 +1,18 @@
+@if(!s.warehouse()){<div class="empty-state"><h1>{{t('Manager access required')}}</h1></div>}@else{
+<div class="page-heading"><div><span class="eyebrow">{{t('COUNT, REVIEW, RECONCILE')}}</span><h1>{{t('Stock counts')}}</h1><p>{{t('Count sellable units at their storage location. A second employee reviews the difference.')}}</p></div><button class="btn" (click)="load()" [disabled]="busy()">{{t('Refresh data')}}</button></div>
+@if(error()){<div class="error" role="alert">{{error()}}</div>}
+<section class="panel warehouse-form"><h2>{{t('New stock count')}}</h2>
+<div class="form-grid"><label>{{t('Product')}}<select [(ngModel)]="sku" (ngModelChange)="snapshot.set(null)" [disabled]="busy()"><option value="">{{t('Choose product')}}</option>@for(p of s.products();track p.sku){<option [value]="p.sku">{{p.sku}} · {{p.location}} · {{p.product_name}}</option>}</select></label><button class="btn" (click)="begin()" [disabled]="!sku||busy()">{{t('Start / refresh count')}}</button></div>
+@if(snapshot();as snap){<form class="modal-form" #f="ngForm" (ngSubmit)="submit()">
+<p>{{t('Expected on shelf')}}: <strong>{{snap.expected_qty}}</strong></p>
+<label>{{t('Counted sellable units')}}<input type="number" name="counted" [(ngModel)]="counted" min="0" max="10000000" step="1" required/></label>
+<label>{{t('Reason / count reference')}}<textarea name="reason" [(ngModel)]="reason" required minlength="3" maxlength="300"></textarea></label>
+<p class="notice amber">{{t('Pause movements for this product while counting. If stock changes, take a new snapshot and recount.')}}</p>
+<button class="btn primary" [disabled]="!f.valid||busy()">{{t('Submit for review')}}</button></form>}
+</section>
+<section class="panel warehouse-form"><h2>{{t('Count review queue')}}</h2><label>{{t('Review note')}}<input [(ngModel)]="reviewNote" maxlength="300" [placeholder]="t('Required before approval or rejection')"/></label>
+<div class="table-wrap"><table><thead><tr><th>{{t('Product')}}</th><th>{{t('Expected / counted')}}</th><th>{{t('Difference')}}</th><th>{{t('When / who')}}</th><th>{{t('Status')}}</th><th>{{t('Actions')}}</th></tr></thead><tbody>
+@for(row of rows();track row.id){<tr><td><strong>{{row.product_name}}</strong><small>{{row.sku}}</small><small>{{row.reason}}</small></td><td>{{row.expected_qty}} / {{row.counted_qty}}</td><td [class.negative]="row.difference<0">{{row.difference>0?'+':''}}{{row.difference}}</td><td>{{row.created_by_name}}<small>{{row.created_at|date:'dd.MM.yyyy HH:mm'}}</small></td><td>{{t(row.status)}}<small>{{row.reviewed_by_name}} {{row.review_note}}</small></td><td>
+@if(row.status==='pending'&&row.created_by!==s.user()?.staff_id){<button class="btn small primary" (click)="review(row,'approved')" [disabled]="busy()||reviewNote.trim().length<3">{{t('Approve')}}</button><button class="btn small" (click)="review(row,'rejected')" [disabled]="busy()||reviewNote.trim().length<3">{{t('Reject')}}</button>}@else if(row.status==='pending'){<small>{{t('Waiting for a second employee')}}</small>}
+</td></tr>}@empty{<tr><td colspan="6" class="empty">{{t('No stock counts yet')}}</td></tr>}
+</tbody></table></div><p class="field-help">{{t('Latest 500 counts. Older records remain in the database.')}}</p></section>}
