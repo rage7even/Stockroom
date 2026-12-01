@@ -36,9 +36,9 @@ The password for all three demo accounts is `Stockroom2026!`.
 
 ### Add staff accounts
 
-The administrator creates accounts in [Django admin](http://127.0.0.1:8000/admin/). For a local demo, sign in with the Admin account from the table above.
+Sign in as Admin and open **Staff & access → Add employee**. Enter the login email, name, role, initial password and reason. Administrators can deactivate/reactivate accounts and change roles; previous sessions are revoked. Accounts are retained to preserve order history.
 
-In Django admin, select **Staffs → Add**. Enter the employee's email in **Username** so they can use it to sign in to Stockroom, and choose the **Sales** or **Manager** role. Keep Django's staff and superuser flags for accounts that need to administer Django.
+Django admin staff records are read-only; use the audited application workflow. See [Defence 5](docs/defence%205/README.md) for team responsibilities and the demo, and the [production runbook](docs/PRODUCTION_RUNBOOK.md) for the separate Render production configuration. Managers submit stock counts for a second employee to approve; direct emergency corrections require Admin.
 
 ## Try an order
 
