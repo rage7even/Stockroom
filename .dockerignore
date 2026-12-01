@@ -21,5 +21,8 @@ backend/*
 !database/
 database/*
 !database/week11-catalog.csv
+!integration/
+integration/*
+!integration/restore.py
 **/__pycache__/
 **/*.pyc
