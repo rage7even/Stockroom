@@ -36,9 +36,11 @@ The password for all three demo accounts is `Stockroom2026!`.
 
 ### Add staff accounts
 
-Sign in as Admin and open **Staff & access → Add employee**. Enter the login email, name, role, initial password and reason. Administrators can deactivate/reactivate accounts and change roles; previous sessions are revoked. Accounts are retained to preserve order history.
+Sign in as Admin and use **Staff & access → Add employee**. Enter the login email, name, role, initial password and reason. Administrators can change roles, deactivate and reactivate accounts, and review the audit trail; previous sessions are revoked and accounts are retained to preserve order history. Django admin staff records are read-only, so use the audited application workflow. Managers can submit physical counts in **Stock counts** for a second warehouse employee to review; direct emergency corrections require Admin.
 
-Django admin staff records are read-only; use the audited application workflow. See [Defence 5](docs/defence%205/README.md) for team responsibilities and the demo, and the [production runbook](docs/PRODUCTION_RUNBOOK.md) for the separate Render production configuration. Managers submit stock counts for a second employee to approve; direct emergency corrections require Admin.
+## Classroom demo on Render Free
+
+Use the existing Docker web service on the **Free** plan. Select branch `stockroom-study-improvements`, Dockerfile `./Dockerfile`, and health check path `/api/health`. Leave the Docker command at its default. On startup the app migrates its SQLite database and seeds demo users, products, orders, and purchasing examples. Use fictional data only. Render can reset local data after idle shutdowns, restarts and redeploys. Open the site a minute before presenting so it has time to wake up. See [Render Free limits](https://render.com/docs/free).
 
 ## Try an order
 
@@ -67,7 +69,7 @@ Sign in as Manager and open **Suppliers**, **Purchase orders** and **Purchase re
 
 ## Week 13 outbound verification, purchase chat and password recovery
 
-After applying the migrations, run `python backend/manage.py seed_week13` on the demo database to prepare the sample outbound order and supplier account. Open [Defence 4](docs/defence%204/README.md) for the demonstration, mail setup, team assignments, and test report.
+After applying the migrations and running `seed` and `seed_week11`, run `python backend/manage.py seed_week13` locally to prepare the sample outbound order and supplier account. The Render demo runs these commands automatically. For optional recovery emails on Render, configure `RESEND_API_KEY`, `STOCKROOM_EMAIL_FROM` and the temporary `STOCKROOM_DEMO_SETUP_KEY` in the service environment.
 
 ## Database backups
 

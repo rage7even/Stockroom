@@ -8,7 +8,7 @@ Stockroom helps warehouse staff see what is on the shelf, take customer orders, 
 2. Open **Overview** to see low-stock products, recent orders, and older reservations.
 3. Use **Refresh data** after a colleague changes an order or a stock count. Use **Sign out** when you finish on a shared computer.
 
-Sales staff can browse products, add customers, and create orders. Managers can also edit products, pack, ship or cancel orders, receive stock, submit/review stock counts, and view stock history. A second warehouse employee reviews each count. Direct emergency corrections require Admin. Admins also manage employees through **Staff & access**, with reasons, audit history and session revocation. Deactivation preserves historical documents.
+Sales staff can browse products, add customers, and create orders. Managers can edit products, pack, ship or cancel orders, receive stock, submit stock counts for a second warehouse employee to review, and view stock history. Use **Stock history** to filter or export movements. Admins manage accounts through **Staff & access**, with reasons, audit history and session revocation; deactivation preserves historical documents. Direct emergency corrections require Admin.
 
 ## Check stock before promising a quantity
 

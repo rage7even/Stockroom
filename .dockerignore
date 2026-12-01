@@ -13,6 +13,7 @@ frontend/*
 backend/*
 !backend/manage.py
 !backend/requirements.txt
+!backend/requirements-render.txt
 !backend/requirements-production.txt
 !backend/config/
 !backend/config/**
