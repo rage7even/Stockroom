@@ -251,3 +251,13 @@ class WarehouseTests(TestCase):
         result = self.api.get("/api/issues")
         self.assertEqual(result.status_code, 200)
         self.assertTrue(result.data["can_manage"])
+
+    @override_settings(STOCKROOM_PRODUCTION=True)
+    def test_production_hides_demo_and_rejects_demo_seeds_and_passwords(self):
+        self.assertFalse(self.api.get("/api/auth/csrf").data["demo_enabled"])
+        for command in ("seed", "seed_week11", "seed_week12", "seed_week13"):
+            with self.assertRaises(CommandError):
+                call_command(command, stdout=StringIO())
+        payload = self.staff_payload()
+        payload["password"] = "Stockroom2026!"
+        self.assertEqual(self.api.post("/api/staff", payload, format="json").status_code, 400)
