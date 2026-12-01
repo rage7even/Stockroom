@@ -10,6 +10,7 @@ node_modules/
 .angular/
 /frontend/dist/
 /frontend/coverage/
+/backend/staticfiles/
 
 # Live databases, backups, and generated reports
 *.db
@@ -34,7 +35,8 @@ node_modules/
 Thumbs.db
 
 # Local course and defence materials
-/docs/defence/
+/docs/defence*/
+/docs/defense*/
 /docs/DEFENCE.md
 /docs/TEAM.md
 /docs/CONTRIBUTION.md
