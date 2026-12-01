@@ -42,8 +42,6 @@ Sign in as Admin and use **Staff & access → Add employee**. Enter the login em
 
 Use the existing Docker web service on the **Free** plan. Select branch `stockroom-study-improvements`, Dockerfile `./Dockerfile`, and health check path `/api/health`. Leave the Docker command at its default. On startup the app migrates its SQLite database and seeds demo users, products, orders, and purchasing examples. Use fictional data only. Render can reset local data after idle shutdowns, restarts and redeploys. Open the site a minute before presenting so it has time to wake up. See [Render Free limits](https://render.com/docs/free).
 
-See [Defence 5](docs/defence%205/README.md) for team responsibilities and the demo, and the [production runbook](docs/PRODUCTION_RUNBOOK.md) for the separate Render production configuration.
-
 ## Try an order
 
 1. Sign in as Manager and find `BAS-C65W-WHT` in **Products**. On a fresh database it has 10 units on the shelf, 6 reserved, and 4 available.
