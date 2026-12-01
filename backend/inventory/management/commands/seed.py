@@ -1,4 +1,5 @@
-from django.core.management.base import BaseCommand
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 from django.utils import timezone
 from datetime import timedelta
@@ -11,6 +12,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if getattr(settings, "STOCKROOM_PRODUCTION", False):
+            raise CommandError("Demo data is forbidden in production.")
         if Staff.objects.exists():
             self.stdout.write("Demo already initialized. Existing data kept.")
             return

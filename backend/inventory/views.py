@@ -48,7 +48,7 @@ def user_data(user):
 @api_view(["GET"])
 @permission_classes([AllowAny])
 def csrf(request):
-    return Response({"csrfToken": get_token(request)})
+    return Response({"csrfToken": get_token(request), "demo_enabled": not getattr(settings, "STOCKROOM_PRODUCTION", False)})
 
 
 class LoginInput(serializers.Serializer):

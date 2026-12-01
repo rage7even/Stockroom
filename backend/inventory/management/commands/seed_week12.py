@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand, CommandError
+from django.conf import settings
 from django.db import transaction
 
 from inventory.models import Product, Staff, Supplier, SupplierOffer
@@ -10,6 +11,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if getattr(settings, "STOCKROOM_PRODUCTION", False):
+            raise CommandError("Demo data is forbidden in production.")
         staff = Staff.objects.filter(username="manager@stockroom.local", role="manager").first()
         products = Product.objects.in_bulk(["DEM-C35W-WHT", "DEM-CBL2-BLK", "DEM-PB10-GRY"])
         if staff is None or len(products) != 3:

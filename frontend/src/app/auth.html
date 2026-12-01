@@ -99,7 +99,7 @@
       }
       @if(error()){<div class="error" role="alert">{{message(error())}}</div>}
       @if(notice()){<div class="notice" role="status">{{t(notice())}}</div>}
-      @if(mode() === 'login'){
+      @if(mode() === 'login' && s.demoEnabled()){
         <div class="demo-box">
           <div><sr-icon name="shield" /><strong>{{t('Explore the demo')}}</strong></div>
           <p>{{t('Fictional products and orders, ready for your presentation.')}}</p>

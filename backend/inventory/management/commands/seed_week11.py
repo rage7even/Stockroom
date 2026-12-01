@@ -1,4 +1,5 @@
 from uuid import uuid4
+from django.conf import settings
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
@@ -22,6 +23,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if getattr(settings, "STOCKROOM_PRODUCTION", False):
+            raise CommandError("Demo data is forbidden in production.")
         staff = Staff.objects.filter(username="manager@stockroom.local", role="manager").first()
         if staff is None:
             if options["if_demo"]:

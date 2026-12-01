@@ -21,6 +21,7 @@ export interface CartData {
 export class Store {
  user=signal<User|null>(null);products=signal<Product[]>([]);customers=signal<Customer[]>([]);orders=signal<Order[]>([]);movements=signal<Movement[]>([]);
  ready=signal(false);busy=signal(false);error=signal('');toast=signal('');
+ demoEnabled=signal(false);
  cart=signal<CartData|null>(null);
  stockRevision=signal(0);
  warehouse=computed(()=>['manager','admin'].includes(this.user()?.role||''));
@@ -60,7 +61,7 @@ export class Store {
   return data;
  }
  async initialize(){
-  try{await this.request('/auth/csrf');this.user.set(await this.request<User>('/auth/me'));await this.refresh();}
+  try{const config=await this.request<{demo_enabled:boolean}>('/auth/csrf');this.demoEnabled.set(config.demo_enabled);this.user.set(await this.request<User>('/auth/me'));await this.refresh();}
   catch(e){if(this.user())this.error.set((e as Error).message);}
   finally{this.ready.set(true);}
  }

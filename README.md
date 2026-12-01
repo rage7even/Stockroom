@@ -36,11 +36,13 @@ The password for all three demo accounts is `Stockroom2026!`.
 
 ### Add staff accounts
 
-Sign in as Admin and use **Staff & access → Add employee**. This section also lets you change roles, deactivate and reactivate accounts, and review the audit trail. Managers can record a physical count in **Stock counts** for a second employee to review.
+Sign in as Admin and use **Staff & access → Add employee**. Enter the login email, name, role, initial password and reason. Administrators can change roles, deactivate and reactivate accounts, and review the audit trail; previous sessions are revoked and accounts are retained to preserve order history. Django admin staff records are read-only, so use the audited application workflow. Managers can submit physical counts in **Stock counts** for a second warehouse employee to review; direct emergency corrections require Admin.
 
 ## Classroom demo on Render Free
 
 Use the existing Docker web service on the **Free** plan. Select branch `stockroom-study-improvements`, Dockerfile `./Dockerfile`, and health check path `/api/health`. Leave the Docker command at its default. On startup the app migrates its SQLite database and seeds demo users, products, orders, and purchasing examples. Use fictional data only. Render can reset local data after idle shutdowns, restarts and redeploys. Open the site a minute before presenting so it has time to wake up. See [Render Free limits](https://render.com/docs/free).
+
+See [Defence 5](docs/defence%205/README.md) for team responsibilities and the demo, and the [production runbook](docs/PRODUCTION_RUNBOOK.md) for the separate Render production configuration.
 
 ## Try an order
 

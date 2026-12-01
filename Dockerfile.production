@@ -1,0 +1,22 @@
+FROM node:24-bookworm-slim AS frontend-build
+WORKDIR /build
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/angular.json frontend/tsconfig*.json ./
+COPY frontend/src/ ./src/
+RUN npm run build
+
+FROM python:3.12-slim
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 DJANGO_SETTINGS_MODULE=config.production STOCKROOM_DB=/var/data/stockroom.db
+WORKDIR /app
+COPY backend/requirements*.txt ./backend/
+RUN pip install --no-cache-dir -r backend/requirements-production.txt \
+    && useradd --system --uid 10001 stockroom \
+    && install -d -o stockroom -g stockroom /var/data /app/backend/staticfiles
+COPY --chown=stockroom:stockroom backend/ ./backend/
+COPY integration/restore.py ./integration/restore.py
+COPY --from=frontend-build /build/dist/stockroom/browser/ ./frontend/dist/stockroom/browser/
+USER stockroom
+EXPOSE 8000
+# Release runs on the attached disk, after the previous instance stops.
+CMD ["python", "backend/manage.py", "release_production"]

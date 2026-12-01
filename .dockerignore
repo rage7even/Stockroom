@@ -1,5 +1,6 @@
 *
 !Dockerfile
+!Dockerfile.production
 !frontend/
 frontend/*
 !frontend/package.json
@@ -13,6 +14,7 @@ backend/*
 !backend/manage.py
 !backend/requirements.txt
 !backend/requirements-render.txt
+!backend/requirements-production.txt
 !backend/config/
 !backend/config/**
 !backend/inventory/
@@ -20,5 +22,8 @@ backend/*
 !database/
 database/*
 !database/week11-catalog.csv
+!integration/
+integration/*
+!integration/restore.py
 **/__pycache__/
 **/*.pyc

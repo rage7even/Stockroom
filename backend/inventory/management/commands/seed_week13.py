@@ -1,4 +1,5 @@
 from django.core.management import call_command
+from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
@@ -11,6 +12,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options):
+        if getattr(settings, "STOCKROOM_PRODUCTION", False):
+            raise CommandError("Demo data is forbidden in production.")
         manager = Staff.objects.filter(username="manager@stockroom.local", role="manager").first()
         if manager is None:
             raise CommandError("Run seed and seed_week11 on the demo database first.")
