@@ -36,9 +36,11 @@ The password for all three demo accounts is `Stockroom2026!`.
 
 ### Add staff accounts
 
-The administrator creates accounts in [Django admin](http://127.0.0.1:8000/admin/). For a local demo, sign in with the Admin account from the table above.
+Sign in as Admin and use **Staff & access → Add employee**. This section also lets you change roles, deactivate and reactivate accounts, and review the audit trail. Managers can record a physical count in **Stock counts** for a second employee to review.
 
-In Django admin, select **Staffs → Add**. Enter the employee's email in **Username** so they can use it to sign in to Stockroom, and choose the **Sales** or **Manager** role. Keep Django's staff and superuser flags for accounts that need to administer Django.
+## Classroom demo on Render Free
+
+Use the existing Docker web service on the **Free** plan. Select branch `stockroom-study-improvements`, Dockerfile `./Dockerfile`, and health check path `/api/health`. Leave the Docker command at its default. On startup the app migrates its SQLite database and seeds demo users, products, orders, and purchasing examples. Use fictional data only. Render can reset local data after idle shutdowns, restarts and redeploys. Open the site a minute before presenting so it has time to wake up. See [Render Free limits](https://render.com/docs/free).
 
 ## Try an order
 
@@ -67,7 +69,7 @@ Sign in as Manager and open **Suppliers**, **Purchase orders** and **Purchase re
 
 ## Week 13 outbound verification, purchase chat and password recovery
 
-After applying the migrations, run `python backend/manage.py seed_week13` on the demo database to prepare the sample outbound order and supplier account. Open [Defence 4](docs/defence%204/README.md) for the demonstration, mail setup, team assignments, and test report.
+After applying the migrations and running `seed` and `seed_week11`, run `python backend/manage.py seed_week13` locally to prepare the sample outbound order and supplier account. The Render demo runs these commands automatically. For optional recovery emails on Render, configure `RESEND_API_KEY`, `STOCKROOM_EMAIL_FROM` and the temporary `STOCKROOM_DEMO_SETUP_KEY` in the service environment.
 
 ## Database backups
 
