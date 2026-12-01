@@ -38,7 +38,7 @@ The password for all three demo accounts is `Stockroom2026!`.
 
 Sign in as Admin and open **Staff & access → Add employee**. Enter the login email, name, role, initial password and reason. Administrators can deactivate/reactivate accounts and change roles; previous sessions are revoked. Accounts are retained to preserve order history.
 
-Django admin staff records are read-only; use the audited application workflow. See [Defence 5](docs/defence%205/README.md) for team responsibilities and the demo, and the [production runbook](docs/PRODUCTION_RUNBOOK.md) for the separate Render production configuration. Managers submit stock counts for a second employee to approve; direct emergency corrections require Admin.
+Django admin staff records are read-only. Managers submit stock counts for a second employee to approve. Direct emergency corrections require Admin. See the [production runbook](docs/PRODUCTION_RUNBOOK.md) for the separate Render production configuration.
 
 ## Try an order
 
@@ -67,7 +67,7 @@ Sign in as Manager and open **Suppliers**, **Purchase orders** and **Purchase re
 
 ## Week 13 outbound verification, purchase chat and password recovery
 
-After applying the migrations, run `python backend/manage.py seed_week13` on the demo database to prepare the sample outbound order and supplier account. Open [Defence 4](docs/defence%204/README.md) for the demonstration, mail setup, team assignments, and test report.
+After applying the migrations and running `seed` and `seed_week11`, run `python backend/manage.py seed_week13` on the demo database to prepare the sample outbound order and supplier account. See the [Week 13 test report](qa/WEEK13_TEST_REPORT.md) for verification details.
 
 ## Database backups
 

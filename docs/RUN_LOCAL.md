@@ -65,6 +65,6 @@ docker compose exec stockroom python backend/manage.py maintenance --force-backu
 docker compose cp stockroom:/data/backups ./stockroom-docker-backups
 ```
 
-Экспортированный снимок можно восстановить на отдельной локальной копии проекта по [сценарию восстановления](defense%202/BACKUP_DEMO.md). Этот Compose настроен для локального показа с ноутбука.
+Экспортированный снимок можно восстановить на отдельной локальной копии проекта по [сценарию восстановления](DEVELOPER_GUIDE.md#run-a-recovery-drill). Этот Compose настроен для локального показа с ноутбука.
 
 Для публичного хостинга сначала проверьте, как выбранная площадка запускает приложения. Docker удобен, если площадка принимает образ контейнера. Для SQLite и бэкапов на таком хостинге нужно постоянное хранилище. При пересоздании контейнера база должна остаться доступной. Публичной версии также нужны рабочие настройки Django и производственный сервер. [Тома Docker](https://docs.docker.com/engine/storage/volumes/) · [Развёртывание Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/)

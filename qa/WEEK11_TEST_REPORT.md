@@ -37,4 +37,4 @@
 ./.venv-linux/bin/python backend/manage.py test inventory --noinput -v 2
 ```
 
-[Сценарий Диаса](../docs/defense%202/04_QA.md) · [Сценарий восстановления](../docs/defense%202/BACKUP_DEMO.md)
+[Сценарий восстановления](../docs/DEVELOPER_GUIDE.md#run-a-recovery-drill)
