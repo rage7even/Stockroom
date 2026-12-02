@@ -18,6 +18,10 @@
 
 Team members exchanged ZIP files through Telegram. The integration account published the combined changes. The table records the division of work. Historical commit pages identify the Git author.
 
+## Try the live demo
+
+[Open Stockroom on Render](https://stockroom-3494.onrender.com/#/) to try the application in your browser. Under **Explore the demo**, choose **Manager** or **Admin**, then click **Sign in**. If the service has been idle, the first load can take about a minute.
+
 ## What the system does
 
 Stockroom is our course project for a small warehouse that sells phone accessories. We use Angular for the interface, Django for the API, and SQLite for the database. The app lets staff track products, reserve stock for customer orders, receive deliveries, and see who changed the stock.
