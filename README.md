@@ -1,5 +1,25 @@
 # Stockroom
 
+**Lecture:** Friday, 13:00–16:00
+
+**Group:** INFT3107 — Basics of Information Systems
+
+**Team:** 1
+
+**Project:** Stockroom — Inventory Management System
+
+| Student ID | GitHub username | My contribution (assigned area) |
+| --- | --- | --- |
+| 24B031908 | [Aksunkar7](https://github.com/Aksunkar7) | Stock reservation, purchase receipts and API rules. |
+| 24B032013 | [aSeidilda](https://github.com/aSeidilda) | Relational schema, constraints, catalogue data and chat indexes. |
+| 24B031742 | [NdLT50](https://github.com/NdLT50) | Product search, purchasing screens, chat and sign-in flows. |
+| 24B032021 | [Serik-Dias](https://github.com/Serik-Dias) | Quantity, receipt, notification and chat regression tests. |
+| 24B031750 | [rage7even](https://github.com/rage7even) | GitHub integration, barcode scanning, language and recovery. |
+
+Team members exchanged ZIP files through Telegram. The integration account published the combined changes. The table records the division of work. Historical commit pages identify the Git author.
+
+## What the system does
+
 Stockroom is our course project for a small warehouse that sells phone accessories. We use Angular for the interface, Django for the API, and SQLite for the database. The app lets staff track products, reserve stock for customer orders, receive deliveries, and see who changed the stock.
 
 - [User guide](docs/USER_GUIDE.md) for staff who work with products, orders, and deliveries.
@@ -32,7 +52,20 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000). `setup.bat` creates a virtu
 | Sales | `sales@stockroom.local` |
 | Admin | `admin@stockroom.local` |
 
-The password for all three demo accounts is `Stockroom2026!`.
+On the local sign-in screen, choose a role under **Explore the demo**, then choose **Sign in**. The shortcut fills the fictional classroom credentials.
+
+## End-term demo
+
+| Component | Status | Reproduce it |
+| --- | --- | --- |
+| Five or more functions | Works | Find a product, reserve a sales order, cancel it to release stock, receive a delivery, inspect movement history, and review a physical count. |
+| Multi-language | Works | Switch between English, Russian and Kazakh. Reload the page to check that the selected language persists. |
+| Search | Works | In Products enter `BAS-C65W-WHT`. A fresh demo shows one charger, with 10 on hand, 6 reserved and 4 available. |
+| Admin panel | Works | Sign in as Admin and open **Staff & access**. Staff changes require a reason and create an audit entry. |
+
+[Project aim, objectives, competitor analysis, SWOT and diagrams](docs/ENDTERM.md) · [Demo screenshots and testing evidence](docs/ENDTERM_CHECKS.md) · [AI use](AI_USAGE.md)
+
+**Project layout.** [src](src/) contains the Python launcher used by the Windows and command-line entry points. [frontend/src](frontend/src/) contains the Angular interface, [backend](backend/) contains Django, and [seed](seed/) contains a catalogue that can be imported into a demo database. Docker Compose reads local options from `.env`. For that route, copy [.env.example](.env.example) if you want to override the defaults.
 
 ### Add staff accounts
 

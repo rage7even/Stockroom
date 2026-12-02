@@ -1,0 +1,4 @@
+sku,product_name,brand,category,price_kzt,reorder_level,location
+BIS-HUB7-GRY,Seven-port USB hub,Campus Demo,Adapters,8990,3,DEMO-C1
+BIS-CBL3-BLU,Three metre USB-C cable,Campus Demo,Cables,3490,5,DEMO-C2
+BIS-PB10-WHT,Compact 10000 mAh power bank,Campus Demo,Power banks,10990,4,DEMO-C3
