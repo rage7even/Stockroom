@@ -18,6 +18,8 @@
 
 Team members exchanged ZIP files through Telegram. The integration account published the combined changes. The table records the division of work. Historical commit pages identify the Git author.
 
+[Contribution history](contribuitions.md) lists the commits by team responsibility and shows the recorded Git author for each entry.
+
 ## Try the live demo
 
 [Open Stockroom on Render](https://stockroom-3494.onrender.com/#/) to try the application in your browser. Under **Explore the demo**, choose **Manager** or **Admin**, then click **Sign in**. If the service has been idle, the first load can take about a minute.
